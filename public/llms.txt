@@ -7,6 +7,7 @@ Contact: info@digitalwebweaver.com · +91 97125 15105 · WhatsApp +91 97229 1510
 ## Services
 - [AI & automation services that replace real manual work](https://digitalwebweaver.com/ai-automation/): AI systems that work in production: LLM copilots, document processing, predictive analytics and workflow automation with GPT-4, Claude and RAG.
 - [AWS & cloud infrastructure we use](https://digitalwebweaver.com/stack/aws/): AWS, GCP and Azure architecture: EC2, ECS, Lambda, RDS, EKS. Multi-region HA, auto-scaling, security baselines and cost optimisation.
+- [Hire Angular developers in India](https://digitalwebweaver.com/angular-developer/): Senior in-house Angular developers for enterprise front ends, Angular version upgrades and AngularJS (1.x) migrations. 7-day trial, 10 AM to 6 PM IST, quote on request.
 - [Business intelligence & data analytics that turn data into decisions](https://digitalwebweaver.com/solutions/business-intelligence/): BI dashboards, data warehouses and ETL pipelines that give decision-makers real-time visibility. Metabase, dbt, Airflow, Snowflake.
 - [Cloud & DevOps infrastructure that scales with your product](https://digitalwebweaver.com/cloud-devops/): Cloud architecture, CI/CD, Kubernetes and Infrastructure as Code on AWS, GCP and Azure. 99.9% uptime SLA, zero-downtime deploys.
 - [Custom CRM & ERP development, built around your business](https://digitalwebweaver.com/crm-erp-systems/): Custom CRM and ERP systems built around your workflows: sales pipeline, inventory, HR, finance and BI in one system. 150+ clients since 2013.
