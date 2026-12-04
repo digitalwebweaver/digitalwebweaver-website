@@ -70,6 +70,7 @@ button{font:inherit;cursor:pointer}
 .mega.open{opacity:1;visibility:visible;transform:none}
 .mega__inner{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding:36px 0 40px}
 #mega-hire .mega__inner{grid-template-columns:260px minmax(0,1fr) 280px}
+.mega__cols--2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mega__intro{display:flex;flex-direction:column;gap:10px;padding-right:32px;border-right:1px solid var(--border)}
 .mega__title{font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.15;color:var(--ink);text-wrap:balance}
 .mega__text{font-size:15px;color:var(--muted);line-height:1.55}
@@ -664,7 +665,7 @@ a.win:hover{transform:translateY(-4px);box-shadow:var(--sh-card);border-color:#D
   .mega__intro .eyebrow,.mega__title,.mega__text{display:none}
   .mega__all{order:2;margin:0}
   .mega__intro{order:2}
-  .mega__cols--3,.mega__grid2{grid-template-columns:minmax(0,1fr)!important}
+  .mega__cols--3,.mega__cols--2,.mega__grid2{grid-template-columns:minmax(0,1fr)!important}
   .mega__cols{gap:20px}
   .mega__group a{padding:10px;min-height:44px}
   .mega__card{display:none}
@@ -1622,3 +1623,11 @@ main>section:nth-of-type(n+3):not(:has(.term)){content-visibility:auto;contain-i
 .tz__note{font-size:14px;color:var(--muted);margin:4px 0 0}
 @media (prefers-reduced-motion:no-preference){.tz.reveal .tz__bar i{transform:scaleX(0);transition:transform .9s var(--ease-out)}.tz.reveal.in .tz__bar i{transform:none}}
 @media (max-width:600px){.tz__row,.tz__axis{grid-template-columns:minmax(0,1fr) auto}.tz__bar{grid-column:1/-1;grid-row:2}.tz__axis span:first-child,.tz__axis span:last-child{display:none}.tz__axis span:nth-child(2){grid-column:1/-1}}
+
+/* technology tiles that link to their hire/stack page */
+.tech li.tech__link{padding:0;transition:border-color .2s,box-shadow .2s}
+.tech__link a{display:flex;align-items:center;gap:14px;padding:16px 18px;width:100%;color:inherit;border-radius:12px}
+.tech__link:hover{border-color:var(--accent)}
+.tech__link a:hover strong{color:var(--accent)}
+.tech__link strong::after{content:" →";color:var(--muted);font-weight:400}
+.tech__link a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
