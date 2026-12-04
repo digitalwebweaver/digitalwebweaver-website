@@ -50,9 +50,9 @@ export function initProjectModal() {
         <fieldset class="pm__step" data-step="1">
           <legend class="pm__title" id="pm-title">What do you need?</legend>
           <p class="pm__hint">Pick everything that applies.</p>
-          <div class="pm__chips" data-req="need">${NEEDS.map(v => chip('need', v, 'checkbox')).join('')}</div>
+          <div class="pm__chips" data-req="need" data-msg="Pick at least one service.">${NEEDS.map(v => chip('need', v, 'checkbox')).join('')}</div>
           <p class="pm__label">Where are you starting from?</p>
-          <div class="pm__opts pm__opts--3" data-req="stage">${STAGES.map(v => opt('stage', v)).join('')}</div>
+          <div class="pm__opts pm__opts--3" data-req="stage" data-msg="Choose where you're starting from.">${STAGES.map(v => opt('stage', v)).join('')}</div>
           <p class="pm__err" data-err="1" hidden>Choose at least one service and where you're starting from.</p>
         </fieldset>
 
@@ -65,9 +65,9 @@ export function initProjectModal() {
               <button type="button" data-cur="INR" aria-pressed="true">₹ INR</button><button type="button" data-cur="USD" aria-pressed="false">$ USD</button>
             </div>
           </div>
-          <div class="pm__opts pm__opts--5" data-req="budget" id="pm-budget"></div>
+          <div class="pm__opts pm__opts--5" data-req="budget" data-msg="Choose a budget range." id="pm-budget"></div>
           <p class="pm__label">When do you want to start?</p>
-          <div class="pm__opts pm__opts--4" data-req="timeline">${TIME.map(v => opt('timeline', v)).join('')}</div>
+          <div class="pm__opts pm__opts--4" data-req="timeline" data-msg="Choose when you want to start.">${TIME.map(v => opt('timeline', v)).join('')}</div>
           <label class="pm__field pm__field--full">
             <span>Tell us about the project <em>optional</em></span>
             <textarea name="details" rows="4" maxlength="1200" placeholder="Goals, users, features you have in mind, links to anything similar…"></textarea>
@@ -80,13 +80,13 @@ export function initProjectModal() {
           <legend class="pm__title">Where should we reply?</legend>
           <p class="pm__hint">We'll only use this to respond to your brief.</p>
           <div class="pm__grid">
-            <label class="pm__field"><span>Full name</span><input name="name" autocomplete="name" required></label>
-            <label class="pm__field"><span>Work email</span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="pm__field"><span>Full name</span><input name="name" autocomplete="name" required data-msg="Please add your name."></label>
+            <label class="pm__field"><span>Work email</span><input name="email" type="email" autocomplete="email" required data-msg="Please enter a valid email address."></label>
             <label class="pm__field"><span>Company <em>optional</em></span><input name="company" autocomplete="organization"></label>
             <label class="pm__field"><span>Phone / WhatsApp <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" placeholder="+91"></label>
           </div>
           <label class="pm__check"><input type="checkbox" name="nda" value="yes"><span>Send me an NDA before the first call</span></label>
-          <label class="pm__check"><input type="checkbox" name="consent" value="yes" required><span>I agree to Digital Web Weaver processing my details to respond to this enquiry, per the <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <label class="pm__check"><input type="checkbox" name="consent" value="yes" required data-msg="Please tick the consent box to continue."><span>I agree to Digital Web Weaver processing my details to respond to this enquiry, per the <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
           <p class="pm__err" data-err="3" hidden>Add your name, a valid email and tick the consent box.</p>
           <input type="text" name="_hp" tabindex="-1" autocomplete="off" class="pm__hp" aria-hidden="true">
         </fieldset>
@@ -167,11 +167,18 @@ export function initProjectModal() {
 
   const valid = i => {
     const s = steps[i], err = s.querySelector('.pm__err');
-    let ok = [...s.querySelectorAll('[data-req]')].every(g => g.querySelector('input:checked'));
-    s.querySelectorAll('input[required]').forEach(el => { const v = el.checkValidity(); el.toggleAttribute('aria-invalid', !v); if (!v) ok = false; });
-    err.hidden = ok;
-    if (!ok && !reduce) err.animate([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], { duration: 220 });
-    return ok;
+    const bad = [];
+    s.querySelectorAll('[data-req]').forEach(g => { const v = !!g.querySelector('input:checked'); g.classList.toggle('is-bad', !v); if (!v) bad.push(g); });
+    s.querySelectorAll('input[required]').forEach(el => { const v = el.checkValidity(); el.toggleAttribute('aria-invalid', !v); if (!v) bad.push(el); });
+    err.hidden = !bad.length;
+    if (!bad.length) return true;
+    bad.sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1)); // first one in the form
+    const first = bad[0];
+    window.dwwToast && window.dwwToast(first.dataset.msg || err.textContent);
+    first.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    if (first.matches('input')) first.focus({ preventScroll: true });
+    if (!reduce) first.animate([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], { duration: 220 });
+    return false;
   };
 
   const focusables = () => [...pm.querySelectorAll('button, a[href], input:not(.pm__hp), textarea, select')].filter(el => !el.closest('[hidden]') && el.offsetParent !== null);
@@ -197,10 +204,12 @@ export function initProjectModal() {
 
   form.addEventListener('change', e => {
     save();
+    const g = e.target.closest('[data-req]'); if (g) g.classList.remove('is-bad');
+    if (e.target.hasAttribute('aria-invalid') && e.target.checkValidity()) e.target.toggleAttribute('aria-invalid', false);
     const s = e.target.closest('.pm__step'); const err = s && s.querySelector('.pm__err');
     if (err && !err.hidden && [...s.querySelectorAll('[data-req]')].every(g => g.querySelector('input:checked'))) err.hidden = true;
   });
-  form.addEventListener('input', () => save());
+  form.addEventListener('input', e => { save(); if (e.target.hasAttribute('aria-invalid') && e.target.checkValidity()) e.target.toggleAttribute('aria-invalid', false); });
   pm.querySelectorAll('[data-cur]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.cur === cur) return;
     const sel = budgetBox.querySelector('input:checked'); cur = b.dataset.cur; renderBudget(sel && sel.value); save();
@@ -228,6 +237,7 @@ export function initProjectModal() {
       btn.disabled = false; go.textContent = 'Send project brief';
       const e3 = steps[step].querySelector('.pm__err');
       e3.textContent = 'Something went wrong sending this. Please try again, or email info@digitalwebweaver.com directly.'; e3.hidden = false;
+      window.dwwToast && window.dwwToast(e3.textContent);
       return;
     }
     btn.disabled = false;

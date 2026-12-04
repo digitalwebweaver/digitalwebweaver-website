@@ -1,8 +1,38 @@
 // Same contract/consent trail as react-app's lead forms (POST /api/lead).
 export const CONSENT_NOTICE = "privacy-policy-2026-09-25";
+
+// small "what's missing" message pinned to the top of the screen (also used by projectModal.js via window.dwwToast)
+let toastEl, toastT;
+export function toast(msg) {
+  if (!toastEl || !toastEl.isConnected) { toastEl = document.createElement('div'); toastEl.className = 'ftoast'; toastEl.setAttribute('role', 'alert'); document.body.append(toastEl); }
+  toastEl.textContent = msg; toastEl.classList.remove('is-on'); void toastEl.offsetWidth; toastEl.classList.add('is-on');
+  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 4000);
+}
+if (typeof window !== 'undefined') window.dwwToast = toast;
+
+const fieldMsg = el => {
+  if (el.type === 'checkbox') return 'Please tick the consent box to continue.';
+  if (el.type === 'email' && el.value) return 'Please enter a valid email address.';
+  const l = (el.labels && el.labels[0]) || (el.closest('.field') && el.closest('.field').querySelector('label'));
+  const name = l ? l.textContent.replace(/[*:]/g, '').trim().toLowerCase() : 'this field';
+  return 'Please enter your ' + name + '.';
+};
+const clearOk = e => { const t = e.target; if (t.hasAttribute && t.hasAttribute('aria-invalid') && t.checkValidity()) t.removeAttribute('aria-invalid'); };
+// marks every invalid field, scrolls to the first one and says what is missing; true when the form is valid
+export function checkForm(f) {
+  const els = [...f.elements].filter(el => el.willValidate);
+  els.forEach(el => el.toggleAttribute('aria-invalid', !el.checkValidity()));
+  const bad = els.find(el => !el.checkValidity());
+  if (!bad) return true;
+  toast(fieldMsg(bad));
+  bad.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  bad.focus({ preventScroll: true });
+  return false;
+}
+
 function submitLead(e, f) {
   e.preventDefault();
-  if (!f.reportValidity()) return;
+  if (!checkForm(f)) return;
   const data = Object.fromEntries(new FormData(f).entries());
   if (data.description) { data.message = data.description; delete data.description; }
   data.page = location.pathname;
@@ -323,7 +353,12 @@ export function initDWW() {
   if (indRows[0]) showInd(indRows[0]);
 
   // lead forms -> /api/lead
-  $$('form.lead').forEach(f => f.addEventListener('submit', e => submitLead(e, f)));
+  $$('form.lead').forEach(f => {
+    f.noValidate = true; // our own messages instead of the browser bubble, which is easy to miss on phones
+    f.addEventListener('submit', e => submitLead(e, f));
+    f.addEventListener('input', clearOk);
+    f.addEventListener('change', clearOk);
+  });
 
   // copy email
   const copy = $('#copy');
