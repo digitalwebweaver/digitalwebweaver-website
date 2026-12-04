@@ -16,7 +16,7 @@ const nextConfig = {
       "/about-us/": "/about/",
       "/our-clients/": "/portfolio/",
       "/hire-nodejs-developer/": "/nodejs-developer/",
-      "/hire-php-developers/": "/laravel-developer/",
+      "/hire-php-developers/": "/php-developer/",
       "/laravel-development/": "/laravel-developer/",
       "/python-development-company/": "/python-developer/",
       "/hire-devops-engineer/": "/cloud-devops/",
@@ -58,7 +58,6 @@ const nextConfig = {
     const soon = {
       "/ios-developer/": "/mobile-app-development/",
       "/angular-developer/": "/hire-dedicated-resource/",
-      "/php-developer/": "/laravel-developer/",
       "/wordpress-courier-tracking-plugin/": "/logistics/",
       "/laundry-management-system/": "/products/",
       "/learning-management-system/": "/educore/",
