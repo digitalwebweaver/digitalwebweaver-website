@@ -53,11 +53,12 @@ const nextConfig = {
       "/services/api-development/": "/custom-software-development/",
       "/services/microservices/": "/custom-software-development/",
       "/saas-startups/": "/saas-development/",
+      "/laundry-app/": "/laundry-management-system/",
+      "/laundry-software/": "/laundry-management-system/",
     };
     // temporary until each page is built (BUILD-PLAN-404-pages.md); delete the line in the deploy that adds the page
     const soon = {
       "/wordpress-courier-tracking-plugin/": "/logistics/",
-      "/laundry-management-system/": "/products/",
     };
     return [
       ...Object.entries(old).map(([source, destination]) => ({ source, destination, permanent: true })),

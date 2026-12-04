@@ -35,6 +35,7 @@ Contact: info@digitalwebweaver.com · +91 97125 15105 · WhatsApp +91 97229 1510
 - [Web development company: high-performance websites & web apps](https://digitalwebweaver.com/web-development/): Full-spectrum web development: marketing sites, web portals, web apps, and API backends. React, Next.js, Node.js, and TypeScript. India-based senior team.
 
 ## Products
+- [Laundry management system](https://digitalwebweaver.com/laundry-management-system/): Laundry and dry-cleaning software with a customer booking app, driver app, barcode or QR garment tracking, GST invoices and WhatsApp alerts. White-label and multi-branch.
 - [CallMate AI: the 24/7 AI calling agent for your business](https://digitalwebweaver.com/callmate-ai/): CallMate AI answers inbound calls, qualifies leads, books appointments and makes follow-up calls automatically, in your brand's tone, 24/7.
 - [ChatFlow AI: WhatsApp automation for sales & support](https://digitalwebweaver.com/chatflow-ai/): ChatFlow AI answers enquiries, books appointments, sends order updates and follows up with customers on your business WhatsApp number, 24/7.
 - [ChemSupply: ERP software for chemical suppliers](https://digitalwebweaver.com/chemsupply/): ChemSupply: batch & expiry tracking, compliance documents, orders, distributor portals and multi-warehouse inventory in one ERP for chemical suppliers.
