@@ -35,7 +35,7 @@ const nextConfig = {
       "/from-fast-food-to-fine-dining-the-best-food-delivery-apps-in-south-africa/": "/quickbite/",
       "/library-management-system/": "/schoolhub/",
       "/vehicle-management-system/": "/logistics/",
-      "/wordpress-logistics-courier-tracking-plugin/": "/logistics/",
+      "/wordpress-logistics-courier-tracking-plugin/": "/wordpress-courier-tracking-plugin/",
       "/portfolio/logicore-logistics-erp/": "/logistics/",
       "/portfolio/nextsensems/": "/portfolio/nextsense/",
       "/portfolio/trip-operator/": "/portfolio/",
@@ -55,14 +55,10 @@ const nextConfig = {
       "/saas-startups/": "/saas-development/",
       "/laundry-app/": "/laundry-management-system/",
       "/laundry-software/": "/laundry-management-system/",
-    };
-    // temporary until each page is built (BUILD-PLAN-404-pages.md); delete the line in the deploy that adds the page
-    const soon = {
-      "/wordpress-courier-tracking-plugin/": "/logistics/",
+      "/portfolio/wordpress-logistics-courier-tracking-plugin/": "/wordpress-courier-tracking-plugin/",
     };
     return [
       ...Object.entries(old).map(([source, destination]) => ({ source, destination, permanent: true })),
-      ...Object.entries(soon).map(([source, destination]) => ({ source, destination, permanent: false })),
       { source: "/project/:slug*/", destination: "/portfolio/", permanent: true },
       { source: "/portfolio-category/:slug*/", destination: "/portfolio/", permanent: true },
     ];

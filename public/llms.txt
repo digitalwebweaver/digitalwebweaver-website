@@ -36,6 +36,7 @@ Contact: info@digitalwebweaver.com · +91 97125 15105 · WhatsApp +91 97229 1510
 
 ## Products
 - [Laundry management system](https://digitalwebweaver.com/laundry-management-system/): Laundry and dry-cleaning software with a customer booking app, driver app, barcode or QR garment tracking, GST invoices and WhatsApp alerts. White-label and multi-branch.
+- [WordPress courier tracking plugin](https://digitalwebweaver.com/wordpress-courier-tracking-plugin/): Lets customers track parcels on your own WordPress site: tracking widget, timeline status pages, multiple couriers, email alerts and a REST API. Works with WooCommerce on PHP 8.
 - [CallMate AI: the 24/7 AI calling agent for your business](https://digitalwebweaver.com/callmate-ai/): CallMate AI answers inbound calls, qualifies leads, books appointments and makes follow-up calls automatically, in your brand's tone, 24/7.
 - [ChatFlow AI: WhatsApp automation for sales & support](https://digitalwebweaver.com/chatflow-ai/): ChatFlow AI answers enquiries, books appointments, sends order updates and follows up with customers on your business WhatsApp number, 24/7.
 - [ChemSupply: ERP software for chemical suppliers](https://digitalwebweaver.com/chemsupply/): ChemSupply: batch & expiry tracking, compliance documents, orders, distributor portals and multi-warehouse inventory in one ERP for chemical suppliers.
