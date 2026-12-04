@@ -57,7 +57,6 @@ const nextConfig = {
     // temporary until each page is built (BUILD-PLAN-404-pages.md); delete the line in the deploy that adds the page
     const soon = {
       "/ios-developer/": "/mobile-app-development/",
-      "/vuejs-developer/": "/hire-dedicated-resource/",
       "/angular-developer/": "/hire-dedicated-resource/",
       "/php-developer/": "/laravel-developer/",
       "/wordpress-courier-tracking-plugin/": "/logistics/",

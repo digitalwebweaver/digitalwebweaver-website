@@ -27,6 +27,7 @@ Contact: info@digitalwebweaver.com · +91 97125 15105 · WhatsApp +91 97229 1510
 - [SaaS built to scale from day one](https://digitalwebweaver.com/saas-development/): Multi-tenant SaaS platforms built to scale — subscription billing, SSO, product analytics, and architecture that survives Series A growth. 150+ clients served.
 - [Software development services from one senior team](https://digitalwebweaver.com/services/): Web, mobile, API, cloud, AI and design: 20+ specialist software development services from one senior team across India, the UK and South Africa.
 - [UI/UX design services users love and businesses can measure](https://digitalwebweaver.com/ui-ux-design/): UI/UX design grounded in user research: wireframes, prototypes, design systems and developer handoff. WCAG 2.1 AA, 150+ clients.
+- [Hire Vue.js developers in India](https://digitalwebweaver.com/vuejs-developer/): Senior in-house Vue.js developers for Vue 3, TypeScript, Laravel + Inertia front ends and Vue 2 to Vue 3 upgrades. 7-day trial, 10 AM to 6 PM IST, quote on request.
 - [Web development company: high-performance websites & web apps](https://digitalwebweaver.com/web-development/): Full-spectrum web development: marketing sites, web portals, web apps, and API backends. React, Next.js, Node.js, and TypeScript. India-based senior team.
 
 ## Products
