@@ -58,7 +58,6 @@ const nextConfig = {
     const soon = {
       "/wordpress-courier-tracking-plugin/": "/logistics/",
       "/laundry-management-system/": "/products/",
-      "/learning-management-system/": "/educore/",
     };
     return [
       ...Object.entries(old).map(([source, destination]) => ({ source, destination, permanent: true })),
