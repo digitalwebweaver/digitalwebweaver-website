@@ -26,7 +26,7 @@ const nextConfig = {
       "/dotnet-developer/": "/hire-dedicated-resource/",
       "/android-developer/": "/mobile-app-development/",
       "/android-app-development/": "/mobile-app-development/",
-      "/react-native-app-developement/": "/mobile-app-development/",
+      "/react-native-app-developement/": "/react-native-developer/",
       "/mobile-app-development-company-in-vadodara/": "/mobile-app-development/",
       "/custom-crm-development/": "/crm-erp-systems/",
       "/ecommerce-development-company-in-vadodara/": "/ecommerce-development/",
@@ -56,7 +56,6 @@ const nextConfig = {
     };
     // temporary until each page is built (BUILD-PLAN-404-pages.md); delete the line in the deploy that adds the page
     const soon = {
-      "/react-native-developer/": "/mobile-app-development/",
       "/ios-developer/": "/mobile-app-development/",
       "/vuejs-developer/": "/hire-dedicated-resource/",
       "/angular-developer/": "/hire-dedicated-resource/",
