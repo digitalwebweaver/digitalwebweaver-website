@@ -47,9 +47,27 @@ const nextConfig = {
       "/wordpress-development/": "/web-development/",
       "/category/website-designing/": "/web-development/",
       "/advance-seo-company-vadodara/": "/web-design-vadodara/",
+      // old URLs still shown in Search Console (export 2026-12-01) that returned 404
+      "/ai-engineer/": "/ai-automation/",
+      "/services/corporate-websites/": "/web-development/",
+      "/services/api-development/": "/custom-software-development/",
+      "/services/microservices/": "/custom-software-development/",
+      "/saas-startups/": "/saas-development/",
+    };
+    // temporary until each page is built (BUILD-PLAN-404-pages.md); delete the line in the deploy that adds the page
+    const soon = {
+      "/react-native-developer/": "/mobile-app-development/",
+      "/ios-developer/": "/mobile-app-development/",
+      "/vuejs-developer/": "/hire-dedicated-resource/",
+      "/angular-developer/": "/hire-dedicated-resource/",
+      "/php-developer/": "/laravel-developer/",
+      "/wordpress-courier-tracking-plugin/": "/logistics/",
+      "/laundry-management-system/": "/products/",
+      "/learning-management-system/": "/educore/",
     };
     return [
       ...Object.entries(old).map(([source, destination]) => ({ source, destination, permanent: true })),
+      ...Object.entries(soon).map(([source, destination]) => ({ source, destination, permanent: false })),
       { source: "/project/:slug*/", destination: "/portfolio/", permanent: true },
       { source: "/portfolio-category/:slug*/", destination: "/portfolio/", permanent: true },
     ];
